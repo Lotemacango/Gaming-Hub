@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+    <!------lote Macango -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Gaming Hub — Início</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div id="include-header"></div>
+
+    <main>
+        <section class="hero"><div class="container hero-content"><h2>O futuro dos e-sports começa aqui</h2><p>Junte-se à maior comunidade de gamers, desenvolvedores e criadores de conteúdo. Competições, lançamentos e muito mais.</p><a href="jogos.html" class="btn-primary">Explorar Jogos</a></div></section>
+
+        <section id="destaques"><div class="container"><h2 class="section-title">Jogos em Destaque</h2><div id="featuredGames" class="cards-grid">
+            <!-- cards gerados dinamicamente -->
+        </div></div></section>
+
+        <section style="background:#111827;"><div class="container"><h2 class="section-title">A experiência LevelUp</h2><div class="cards-grid">
+            <div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800&h=400&fit=crop" alt="Comunidade"></div><div class="card-content"><h3>Comunidade ativa</h3><p>Clubes, fóruns e eventos em tempo real conectam gamers de toda a região.</p></div></div>
+            <div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1527689368864-3a821dbccc34?w=800&h=400&fit=crop" alt="Desenvolvimento"></div><div class="card-content"><h3>Suporte a desenvolvedores</h3><p>Recursos e networking para criadores independentes lançarem seus jogos.</p></div></div>
+            <div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=400&fit=crop" alt="Torneios"></div><div class="card-content"><h3>Torneios regulares</h3><p>Competições planejadas para todos os níveis, com premiações e rankings.</p></div></div>
+            <div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1510612256600-3ccf7ca66f5c?w=800&h=400&fit=crop" alt="Apoio"></div><div class="card-content"><h3>Suporte local</h3><p>Atendimento especializado com foco nas necessidades dos jogadores angolanos.</p></div></div>
+            <div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=400&fit=crop" alt="Eventos locais"></div><div class="card-content"><h3>Eventos locais</h3><p>Runas presenciais e workshops com a comunidade gamer de Luanda.</p></div></div>
+            <div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1483721310020-03333e577078?w=800&h=400&fit=crop" alt="Mentoria"></div><div class="card-content"><h3>Mentoria e networking</h3><p>Conecte-se com profissionais, mentores e parceiros do universo dos jogos.</p></div></div>
+        </div></div></section>
+
+        <section style="background:#0f172a;"><div class="container"><h2 class="section-title">A comunidade LevelUp</h2><div class="cards-grid">
+            <div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=400&fit=crop" alt="Eventos mensais"></div><div class="card-content"><h3>Eventos mensais</h3><p>Competições, palestras e lançamentos para manter você sempre à frente.</p></div></div>
+            <div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1497215842964-222b430dc094?w=800&h=400&fit=crop" alt="Times"></div><div class="card-content"><h3>Times e guilds</h3><p>Construa a sua equipa, participe de clãs e dispute ligas internas.</p></div></div>
+            <div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?w=800&h=400&fit=crop" alt="Suporte"></div><div class="card-content"><h3>Suporte 24h</h3><p>Nossa equipa está pronta para ajudar com mundo gamer e técnico a qualquer momento.</p></div></div>
+        </div></div></section>
+
+        <section id="about" style="background:#0f172a;"><div class="container"><h2 class="section-title">Sobre</h2><div style="display:flex; flex-wrap:wrap; gap:40px; align-items:center;"><div style="flex:1.4"><h3>Sobre o LevelUp Gaming Hub</h3><p>Somos uma plataforma inovadora que conecta jogadores, desenvolvedores e organizadores de torneios. Nossa missão é impulsionar a cultura gamer na África e no mundo.</p><p>Com mais de 10 mil usuários ativos, oferecemos suporte a times de e-sports, desenvolvimento de jogos independentes e eventos mensais.</p></div><div style="flex:1"><div style="background:#111827; border-radius:28px; padding:30px; text-align:center"><div style="font-size:2.5rem; font-weight:800; color:#f97316" id="totalJogadoresCount">0</div><p>Jogadores Registrados</p><div style="font-size:2rem; font-weight:800; color:#f97316" id="totalStaffCount">0</div><p>Membros do Staff</p></div></div></div></div></section>
+    </main>
+
+    <div id="include-footer"></div>
+
+    <script src="assets/js/app.js"></script>
+    <script>loadInclude('includes/header.html','#include-header'); loadInclude('includes/footer.html','#include-footer'); renderFeaturedGames();</script>
+</body>
+</html>

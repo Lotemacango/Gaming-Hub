@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LevelUp — Contacto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div id="include-header"></div>
+
+    <main>
+        <section id="contacto"><div class="container"><h2 class="section-title">Contacto</h2><div style="display:flex; flex-wrap:wrap; gap:40px;"><div style="flex:1; min-width:300px"><h3>Fale com o LevelUp</h3><p><i class="fas fa-map-marker-alt"></i> Luanda, Angola - Gaming District</p><p><i class="fas fa-envelope"></i> contacto@levelup.ao</p><p><i class="fas fa-phone"></i> +244 931 471 731</p><p>Nosso time está disponível para apoiar jogadores, criadores e parceiros em cada etapa.</p></div><div style="flex:1; min-width:300px"><iframe width="100%" height="260" style="border-radius:20px; border:0" src="https://maps.google.com/maps?q=Luanda%2C%20Angola&t=&z=12&output=embed"></iframe></div></div></div></section>
+        <section style="background:#111827;"><div class="container"><h2 class="section-title">Envie uma mensagem</h2><div class="contact-grid"><div class="contact-intro"><h3>Precisa de apoio?</h3><p style="margin-bottom:20px; color:#cbd5e1; line-height:1.85;">Preencha o formulário abaixo com suas dúvidas ou pedido de parceria. Nossa equipa entra em contacto em até 24h úteis.</p><div style="display:grid; gap:14px;"><div><strong>Email:</strong> <a href="mailto:contacto@levelup.ao" style="color:#f97316; text-decoration:none;">contacto@levelup.ao</a></div><div><strong>Telefone:</strong> <span style="color:#f97316;">+244 931 471 731</span></div><div><strong>Horário:</strong> Seg a Sex, 09h - 20h</div><div><strong>Atendimento:</strong> Torneios, eventos, suporte técnico e parcerias.</div></div></div><div class="contact-form-card"><form id="contactForm" class="contact-form"><label><span>Nome completo</span><input id="contactNome" type="text" placeholder="Digite seu nome"></label><label><span>Email</span><input id="contactEmail" type="email" placeholder="seu@email.com"></label><label><span>Assunto</span><input id="contactAssunto" type="text" placeholder="Sobre o que deseja falar"></label><label><span>Mensagem</span><textarea id="contactMsg" placeholder="Escreva sua mensagem"></textarea></label><button type="button" class="btn-primary" onclick="submitContactForm()">Enviar mensagem</button></form></div></div></div></section>
+        <section style="background:#0f172a;"><div class="container"><h2 class="section-title">Perguntas frequentes</h2><div class="cards-grid"><div class="card"><div class="card-content"><h3>Como participar dos eventos?</h3><p>Crie seu perfil, escolha o jogo e inscreva-se nos torneios abertos ou por convite.</p></div></div><div class="card"><div class="card-content"><h3>Posso trazer minha equipa?</h3><p>Sim, incentivamos equipas locais a competir em campeonatos presenciais e online.</p></div></div><div class="card"><div class="card-content"><h3>Há vagas para staff?</h3><p>Sim, abrimos regularmente oportunidades para suporte, moderação e organização.</p></div></div></div></div></section>
+    </main>
+
+    <div id="include-footer"></div>
+    <script src="assets/js/app.js"></script>
+    <script>loadInclude('includes/header.html','#include-header'); loadInclude('includes/footer.html','#include-footer');</script>
+</body>
+</html>

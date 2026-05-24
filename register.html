@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LevelUp — Registo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="navbar">
+                <div class="logo"><h1>🎮Gaming Hub</h1><p>Sua plataforma definitiva de jogos e e-sports</p></div>
+                <div class="menu-toggle" id="mobile-menu"><i class="fas fa-bars"></i></div>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="jogos.html">Jogos</a></li>
+                    <li><a href="sobre.html">Sobre</a></li>
+                    <li><a href="noticias.html">Notícias</a></li>
+                    <li><a href="gestao.html">Gestão</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+                <div><a class="btn-login" href="login.html"><i class="fas fa-lock"></i> Área Restrita</a></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section style="padding:80px 0"><div class="container" style="max-width:520px; margin:0 auto"><h2 class="section-title">Registo de Jogador</h2>
+            <div style="background:#1e293b; padding:28px; border-radius:20px; margin-top:20px; text-align:left">
+                <label>Nome</label>
+                <input id="regNome" placeholder="Nome completo" style="width:100%; padding:10px; margin:8px 0; border-radius:8px; border:none; background:#0f172a; color:white">
+                <label>Nickname</label>
+                <input id="regNick" placeholder="Nickname" style="width:100%; padding:10px; margin:8px 0; border-radius:8px; border:none; background:#0f172a; color:white">
+                <label>Email</label>
+                <input id="regEmail" placeholder="email@exemplo.ao" style="width:100%; padding:10px; margin:8px 0; border-radius:8px; border:none; background:#0f172a; color:white">
+                <label>Senha</label>
+                <input id="regPass" type="password" placeholder="Senha" style="width:100%; padding:10px; margin:8px 0; border-radius:8px; border:none; background:#0f172a; color:white">
+                <button id="doRegisterBtn" class="btn-primary" style="width:100%; margin-top:12px">Registar</button>
+                <p style="margin-top:12px; font-size:0.9rem">Já tem conta? <a href="login.html">Entrar</a></p>
+            </div>
+        </div></section>
+    </main>
+
+    <footer class="footer"><div class="container"><p>&copy; 2026 LevelUp Gaming Hub</p></div></footer>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

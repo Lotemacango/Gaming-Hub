@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LevelUp — Gestão</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div id="include-header"></div>
+
+    <main>
+        <div class="private-dashboard" style="display:block;">
+            <div class="container">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:20px;">
+                    <h2><i class="fas fa-tachometer-alt"></i> Painel de Gestão - <span id="userRoleDisplay"></span></h2>
+                    <div><button id="logoutBtn" class="btn-primary" style="background:#4b5563;"><i class="fas fa-sign-out-alt"></i> Sair</button></div>
+                </div>
+                <div style="margin-bottom:18px;">
+                    <h3>Gerir Jogos</h3>
+                    <div class="crud-form">
+                        <input id="gameTitle" placeholder="Título do Jogo">
+                        <input id="gameImage" placeholder="URL da Imagem">
+                        <input id="gameDesc" placeholder="Descrição">
+                        <button id="addGameBtn">Adicionar Jogo</button>
+                    </div>
+                </div>
+                <div id="dashboardTabs" class="admin-tabs"></div>
+                <div id="dashboardContents"></div>
+                <div id="adminSpecial" style="margin-top:30px; text-align:center;"></div>
+            </div>
+        </div>
+    </main>
+
+    <div id="include-footer"></div>
+    <script src="assets/js/app.js"></script>
+    <script>loadInclude('includes/header.html','#include-header'); loadInclude('includes/footer.html','#include-footer'); initGamesFromStorage(); buildDashboard();</script>
+</body>
+</html>

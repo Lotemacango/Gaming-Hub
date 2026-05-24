@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LevelUp — Jogos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div id="include-header"></div>
+
+    <main>
+        <section id="jogos"><div class="container"><h2 class="section-title">Jogos em Destaque</h2><div id="featuredGames" class="cards-grid">
+            <!-- cards gerados dinamicamente pelo JS -->
+        </div></div></section>
+
+        <section style="background:#0f172a;"><div class="container"><h2 class="section-title">Categorias em Alta</h2><div class="cards-grid">
+            <div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&h=400&fit=crop" alt="FPS"></div><div class="card-content"><h3>FPS</h3><p>Confrontos rápidos, táticas e reflexos afiados para dominar o campo.</p></div></div>
+            <div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1541807084-5c52b6b096c3?w=800&h=400&fit=crop" alt="Corridas"></div><div class="card-content"><h3>Corridas</h3><p>Velocidade, drift e adrenalina nas pistas mais emocionantes.</p></div></div>
+            <div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800&h=400&fit=crop" alt="Battle Royale"></div><div class="card-content"><h3>Battle Royale</h3><p>Sobrevivência em larga escala com estratégia e cooperação.</p></div></div>
+            <div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1496572781960-385fcfd1be4b?w=800&h=400&fit=crop" alt="RPG"></div><div class="card-content"><h3>RPG Sci-fi</h3><p>Histórias imersivas, personagens fortes e mundos futuristas para explorar.</p></div></div>
+            <div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&h=400&fit=crop" alt="MOBA"></div><div class="card-content"><h3>MOBA</h3><p>Partidas estratégicas em equipa com heróis poderosos e jogadas decisivas.</p></div></div>
+            <div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?w=800&h=400&fit=crop" alt="Estratégia"></div><div class="card-content"><h3>Estratégia</h3><p>Desafios táticos e decisões críticas para dominar o mapa e vencer a partida.</p></div></div>
+        </div></div></section>
+        <section style="background:#111827;"><div class="container"><h2 class="section-title">O que está em alta</h2><div class="cards-grid"><div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&h=400&fit=crop" alt="Lançamentos"></div><div class="card-content"><h3>Lançamentos da semana</h3><p>Descubra novos títulos com torneios e eventos especiais diretamente no LevelUp.</p></div></div><div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=400&fit=crop" alt="Campeonatos"></div><div class="card-content"><h3>Campeonatos abertos</h3><p>Inscreva sua equipa ou participe como solo player nas competições abertas.</p></div></div><div class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=400&fit=crop" alt="Guia"></div><div class="card-content"><h3>Guia de jogos</h3><p>Dicas rápidas, melhores estratégias e sugestões para você se destacar.</p></div></div></div></div></section>
+    </main>
+
+    <div id="include-footer"></div>
+    <script src="assets/js/app.js"></script>
+    <script>loadInclude('includes/header.html','#include-header'); loadInclude('includes/footer.html','#include-footer'); renderFeaturedGames();</script>
+</body>
+</html>
