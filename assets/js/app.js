@@ -5,6 +5,7 @@ const STORAGE = {
     moderators: 'levelup_moderators',
     support: 'levelup_support',
     staff: 'levelup_staff',
+    users: 'levelup_auth_users',
     games: 'levelup_games'
 };
 const DEMO_MODE = true; // alterar para false em ambiente não-demo
@@ -39,6 +40,9 @@ function initData() {
 }
 function getCollection(key) { return JSON.parse(localStorage.getItem(key)) || []; }
 function saveCollection(key, data) { localStorage.setItem(key, JSON.stringify(data)); }
+
+function getAuthUsers() { return JSON.parse(localStorage.getItem(STORAGE.users)) || []; }
+function saveAuthUsers(list) { localStorage.setItem(STORAGE.users, JSON.stringify(list)); }
 
 const USERS = {
     admin: { senha: "admin", perfil: "Super Administrador", permissoes: ["players","devs","moderators","support","staff"] },
@@ -259,20 +263,78 @@ function buildDashboard() {
 
 function resetSystem() { if(confirm("⚠️ ATENÇÃO: Isso irá APAGAR TODOS os registros (jogadores, devs, moderadores, suporte, staff). Ação irreversível. Deseja continuar?")) { localStorage.clear(); initData(); if(currentUser) { renderPlayers(currentUser.permissoes.includes('players_readonly')); renderDevs(false); renderModerators(false); renderSupport(false); renderStaff(false); } alert("Todos os dados foram reiniciados."); } }
 
-function login(username, password) { const user = USERS[username]; if(user && user.senha === password) { currentUser = { ...user, username }; sessionStorage.setItem('loggedUser', JSON.stringify({ username, perfil: user.perfil, permissoes: user.permissoes })); // redireciona para a página de gestão
-        window.location.href = 'gestao.html'; return true; } return false; }
+function hasAdminAccess(user) {
+    if (!user || !user.permissoes) return false;
+    return user.permissoes.some(p => p !== 'players_readonly');
+}
+
+function login(username, password) {
+    // tenta usuário interno (USERS)
+    const user = USERS[username];
+    if (user && user.senha === password) {
+        currentUser = { ...user, username };
+        sessionStorage.setItem('loggedUser', JSON.stringify({ username, perfil: user.perfil, permissoes: user.permissoes, nome: user.nome || username }));
+        if (hasAdminAccess(currentUser)) {
+            window.location.href = 'gestao.html';
+        } else {
+            window.location.href = 'index.html';
+        }
+        return true;
+    }
+    // tenta usuários registados em localStorage (por email ou nickname)
+    const authUsers = getAuthUsers();
+    const found = authUsers.find(u => (u.email === username || u.nickname === username) && u.senha === password);
+    if (found) {
+        const displayName = found.nome || found.nickname || found.email;
+        currentUser = { username: found.email, perfil: 'Jogador', permissoes: ['players_readonly'], nome: displayName };
+        sessionStorage.setItem('loggedUser', JSON.stringify({ username: found.email, perfil: currentUser.perfil, permissoes: currentUser.permissoes, nome: displayName }));
+        window.location.href = 'index.html';
+        return true;
+    }
+    return false;
+}
 function logout() { sessionStorage.removeItem('loggedUser'); currentUser = null; alert("Sessão encerrada."); // volta para a homepage
         window.location.href = 'index.html'; }
 
+function isOnDashboardPage() {
+    return window.location.pathname.split('/').pop() === 'gestao.html';
+}
+
+function renderLoggedUserHeader() {
+    const savedUser = sessionStorage.getItem('loggedUser');
+    if (!savedUser) return;
+    try {
+        const u = JSON.parse(savedUser);
+        currentUser = { ...u, permissoes: USERS[u.username]?.permissoes || u.permissoes || [] };
+        const loginBtn = document.querySelector('.btn-login');
+        if (!loginBtn) return;
+        const displayName = sanitizeInput(u.nome || u.username || u.perfil || 'Usuário');
+        const initial = (displayName || 'U').charAt(0).toUpperCase();
+        const adminLink = hasAdminAccess(currentUser) && !isOnDashboardPage() ? `<a href="gestao.html" class="btn-dashboard">Dashboard</a>` : '';
+        loginBtn.outerHTML = `<div class="user-area"><span class="avatar">${initial}</span><strong>${displayName}</strong>${adminLink}<button id="logoutBtn" class="btn-logout">Sair</button></div>`;
+        if (!hasAdminAccess(currentUser)) {
+            const gestãoLink = document.querySelector('a[href="gestao.html"]');
+            if (gestãoLink) gestãoLink.style.display = 'none';
+        }
+        document.getElementById('logoutBtn')?.addEventListener('click', logout);
+    } catch (e) { }
+}
+
 window.addEventListener('DOMContentLoaded', () => { initData(); atualizarContadores(); const saved = sessionStorage.getItem('loggedUser'); if(saved) { const u = JSON.parse(saved); currentUser = { ...u, permissoes: USERS[u.username]?.permissoes || [] }; if(currentUser.permissoes.length) {
-            // se estamos na página de gestão mostramos o painel
             if(document.getElementById('dashboardTabs')) {
+                if (!hasAdminAccess(currentUser)) {
+                    alert('Acesso apenas para gestores. Você será redirecionado para a página inicial.');
+                    window.location.href = 'index.html';
+                    return;
+                }
                 document.getElementById('userRoleDisplay').innerText = currentUser.perfil;
                 buildDashboard();
                 if(currentUser.perfil === 'Super Administrador' || currentUser.perfil === 'Diretor de E-sports') { const specialDiv = document.getElementById('adminSpecial'); if(specialDiv) { specialDiv.innerHTML = '<button id="resetAllBtn" class="danger-btn">Remover TODOS os registos</button>'; document.getElementById('resetAllBtn')?.addEventListener('click', resetSystem); } }
             }
         }
     }
+
+    renderLoggedUserHeader();
 
     // inicializa jogos e renderiza no site
     initGamesFromStorage();
@@ -300,12 +362,16 @@ window.addEventListener('DOMContentLoaded', () => { initData(); atualizarContado
             if(!emailRe.test(email)) return alert('Email inválido');
             // valida senha minima
             if(pass.length < 6) return alert('Senha deve ter pelo menos 6 caracteres');
-            // verifica email existente
+            // verifica email existente nos players e auth users
             const players = getCollection(STORAGE.players);
             if(players.find(p=>p.email === email)) return alert('Email já registado');
-            // cria usuário demo simples (apenas para players)
+            const authUsers = getAuthUsers();
+            if(authUsers.find(u=>u.email === email)) return alert('Email já registado');
+            // cria usuário jogador e credenciais
             players.push({ id: 'p' + Date.now(), nome, nickname: nick, nivel: 'Iniciante', email, telefone: '' });
             saveCollection(STORAGE.players, players);
+            authUsers.push({ email, nickname: nick, nome, senha: pass, perfil: 'Jogador' });
+            saveAuthUsers(authUsers);
             alert('Registo concluído. Faça login agora.');
             window.location.href = 'login.html';
         });

@@ -10,6 +10,15 @@ body { font-family: 'Inter', sans-serif; background-color: #0a0f1c; color: #eef2
 .nav-links li a:hover, .nav-links li a.active { color: #f97316; border-bottom-color: #f97316; }
 .menu-toggle { display: none; font-size: 1.8rem; cursor: pointer; color: white; }
 .btn-login { background: linear-gradient(135deg, #ff6a00, #ee0979); border: none; padding: 8px 20px; border-radius: 40px; font-weight: bold; cursor: pointer; color: white; }
+/* Área do usuário quando logado (substitui .btn-login) */
+.user-area { display: flex; align-items: center; gap: 12px; background: linear-gradient(90deg, rgba(255,106,0,0.08), rgba(238,9,121,0.06)); padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.04); }
+.user-area strong { color: #ffedd5; font-weight: 700; margin-right: 6px; }
+.btn-dashboard, .btn-logout { border-radius: 999px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+.btn-dashboard { background: rgba(249,115,22,0.12); color: #ffedd5; border: 1px solid rgba(249,115,22,0.18); padding: 6px 14px; text-decoration: none; transition: 0.18s; }
+.btn-dashboard:hover { background: linear-gradient(135deg, #ff6a00, #ee0979); color: #0b0f1a; }
+.btn-logout { background: transparent; border: 1px solid rgba(255,255,255,0.08); color: #ffeedd; padding: 6px 12px; cursor: pointer; transition: 0.18s; }
+.btn-logout:hover { background: linear-gradient(135deg, #ff6a00, #ee0979); color: #0b0f1a; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(238,9,121,0.16); }
+.user-area .avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg,#ff6a00,#ee0979); display: inline-flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 0.9rem; }
 .hero { background: linear-gradient(105deg, #0f0f1f 0%, #1a1a2e 100%), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1920&h=600&fit=crop') no-repeat center center/cover; background-blend-mode: overlay; padding: 90px 0; color: white; text-align: center; }
 .hero-content h2 { font-size: 3rem; font-weight: 800; margin-bottom: 20px; text-shadow: 0 0 10px #ff6a00; }
 .btn-primary { background: linear-gradient(135deg, #ff6a00, #ee0979); padding: 14px 34px; border-radius: 40px; font-weight: bold; cursor: pointer; display: inline-block; text-decoration: none; color: white; border: none; }
@@ -52,3 +61,4 @@ th { background: #0f172a; color: #f97316; }
 .action-icons i { margin: 0 6px; cursor: pointer; }
 .danger-btn { background: #dc2626; color: white; padding: 8px 16px; border-radius: 40px; border: none; cursor: pointer; margin-left: 10px; }
 @media (max-width: 880px) { .menu-toggle { display: block; } .nav-links { position: fixed; top: 80px; left: -100%; background: #0b0f1a; width: 80%; height: calc(100vh - 80px); flex-direction: column; padding-top: 60px; gap: 40px; transition: 0.3s; } .nav-links.active { left: 0; } .hero-content h2 { font-size: 2rem; } }
+@media (max-width: 640px) { .user-area { gap: 8px; padding: 6px 8px; } .user-area strong { display: none; } }
